@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="268" viewBox="0 0 900 268" role="img" aria-labelledby="title desc">
+  <title id="title">Adham Muayad Hashem</title>
+  <desc id="desc">Intelligent Systems and Computer Engineering. A pixel wordmark and a circuit diagram on a drafting grid.</desc>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0v20" fill="none" stroke="#d8e9e6"/>
+    </pattern>
+    <clipPath id="panel"><rect x="564" y="19" width="317" height="230" rx="11"/></clipPath>
+  </defs>
+  <style>
+    .letter { animation: appear 650ms ease-out both; animation-delay: var(--delay); }
+    .trace { animation: draw 1200ms ease-out both; }
+    @keyframes appear { from { opacity: .65; } to { opacity: 1; } }
+    @keyframes draw { from { opacity: .35; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .letter, .trace { animation: none; } }
+  </style>
+  <rect x=".5" y=".5" width="899" height="267" rx="16" fill="#edf6f4" stroke="#b0cbc9"/>
+  <g clip-path="url(#panel)">
+    <rect x="564" y="19" width="317" height="230" fill="#ffffff"/>
+    <rect x="564" y="19" width="317" height="230" fill="url(#grid)"/>
+    <g fill="none" stroke="#b0cbc9" stroke-width="1">
+      <path d="M722 30v206M580 133h284" stroke-dasharray="4 5"/>
+      <circle cx="722" cy="133" r="81"/><circle cx="722" cy="133" r="97" stroke-dasharray="3 6"/>
+    </g>
+    <g class="trace" fill="none" stroke="#07695d" stroke-width="1.9" stroke-linejoin="round">
+      <path d="M598 80h34l27 27h24m-85 78h42l27-27h16m78-51h23l27-27h35m-85 78h17l28 28h40M722 54v40m0 78v40"/>
+    </g>
+    <g fill="#edf6f4" stroke="#07695d" stroke-width="1.8">
+      <rect x="683" y="94" width="78" height="78" rx="9"/>
+      <rect x="694" y="105" width="56" height="56" rx="4"/>
+      <path d="m712 124-9 9 9 9m20-18 9 9-9 9m-7-21-6 24" fill="none" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g fill="#a44f1b">
+      <rect x="594" y="76" width="8" height="8" rx="1.5"/>
+      <rect x="594" y="181" width="8" height="8" rx="1.5"/>
+      <rect x="842" y="76" width="8" height="8" rx="1.5"/>
+      <rect x="842" y="182" width="8" height="8" rx="1.5"/>
+      <circle cx="722" cy="54" r="3.5"/><circle cx="722" cy="212" r="3.5"/>
+    </g>
+  </g>
+  <rect x="564.5" y="19.5" width="316" height="229" rx="10.5" fill="none" stroke="#b0cbc9"/>
+  <g font-family="Consolas, Menlo, monospace" font-size="15">
+    <rect x="37" y="31" width="8" height="8" rx="2" fill="#a44f1b"/>
+    <text x="56" y="40" fill="#385660" letter-spacing="1">@adham2005-h</text>
+  </g>
+  <g transform="translate(37 65)" fill="#07695d">
+    <g class="letter" style="--delay:0ms" transform="translate(0)"><rect x="13" y="0" width="10" height="10" rx="1.3"/><rect x="26" y="0" width="10" height="10" rx="1.3"/><rect x="39" y="0" width="10" height="10" rx="1.3"/><rect x="0" y="13" width="10" height="10" rx="1.3"/><rect x="13" y="13" width="10" height="10" rx="1.3"/><rect x="39" y="13" width="10" height="10" rx="1.3"/><rect x="52" y="13" width="10" height="10" rx="1.3"/><rect x="0" y="26" width="10" height="10" rx="1.3"/><rect x="13" y="26" width="10" height="10" rx="1.3"/><rect x="39" y="26" width="10" height="10" rx="1.3"/><rect x="52" y="26" width="10" height="10" rx="1.3"/><rect x="0" y="39" width="10" height="10" rx="1.3"/><rect x="13" y="39" width="10" height="10" rx="1.3"/><rect x="26" y="39" width="10" height="10" rx="1.3"/><rect x="39" y="39" width="10" height="10" rx="1.3"/><rect x="52" y="39" width="10" height="10" rx="1.3"/><rect x="0" y="52" width="10" height="10" rx="1.3"/><rect x="13" y="52" width="10" height="10" rx="1.3"/><rect x="39" y="52" width="10" height="10" rx="1.3"/><rect x="52" y="52" width="10" height="10" rx="1.3"/><rect x="0" y="65" width="10" height="10" rx="1.3"/><rect x="13" y="65" width="10" height="10" rx="1.3"/><rect x="39" y="65" width="10" height="10" rx="1.3"/><rect x="52" y="65" width="10" height="10" rx="1.3"/><rect x="0" y="78" width="10" height="10" rx="1.3"/><rect x="13" y="78" width="10" height="10" rx="1.3"/><rect x="39" y="78" width="10" height="10" rx="1.3"/><rect x="52" y="78" width="10" height="10" rx="1.3"/></g>
+    <g class="letter" style="--delay:65ms" transform="translate(78)"><rect x="0" y="0" width="10" height="10" rx="1.3"/><rect x="13" y="0" width="10" height="10" rx="1.3"/><rect x="26" y="0" width="10" height="10" rx="1.3"/><rect x="39" y="0" width="10" height="10" rx="1.3"/><rect x="0" y="13" width="10" height="10" rx="1.3"/><rect x="13" y="13" width="10" height="10" rx="1.3"/><rect x="39" y="13" width="10" height="10" rx="1.3"/><rect x="52" y="13" width="10" height="10" rx="1.3"/><rect x="0" y="26" width="10" height="10" rx="1.3"/><rect x="13" y="26" width="10" height="10" rx="1.3"/><rect x="39" y="26" width="10" height="10" rx="1.3"/><rect x="52" y="26" width="10" height="10" rx="1.3"/><rect x="0" y="39" width="10" height="10" rx="1.3"/><rect x="13" y="39" width="10" height="10" rx="1.3"/><rect x="39" y="39" width="10" height="10" rx="1.3"/><rect x="52" y="39" width="10" height="10" rx="1.3"/><rect x="0" y="52" width="10" height="10" rx="1.3"/><rect x="13" y="52" width="10" height="10" rx="1.3"/><rect x="39" y="52" width="10" height="10" rx="1.3"/><rect x="52" y="52" width="10" height="10" rx="1.3"/><rect x="0" y="65" width="10" height="10" rx="1.3"/><rect x="13" y="65" width="10" height="10" rx="1.3"/><rect x="39" y="65" width="10" height="10" rx="1.3"/><rect x="52" y="65" width="10" height="10" rx="1.3"/><rect x="0" y="78" width="10" height="10" rx="1.3"/><rect x="13" y="78" width="10" height="10" rx="1.3"/><rect x="26" y="78" width="10" height="10" rx="1.3"/><rect x="39" y="78" width="10" height="10" rx="1.3"/></g>
+    <g class="letter" style="--delay:130ms" transform="translate(156)"><rect x="0" y="0" width="10" height="10" rx="1.3"/><rect x="13" y="0" width="10" height="10" rx="1.3"/><rect x="39" y="0" width="10" height="10" rx="1.3"/><rect x="52" y="0" width="10" height="10" rx="1.3"/><rect x="0" y="13" width="10" height="10" rx="1.3"/><rect x="13" y="13" width="10" height="10" rx="1.3"/><rect x="39" y="13" width="10" height="10" rx="1.3"/><rect x="52" y="13" width="10" height="10" rx="1.3"/><rect x="0" y="26" width="10" height="10" rx="1.3"/><rect x="13" y="26" width="10" height="10" rx="1.3"/><rect x="39" y="26" width="10" height="10" rx="1.3"/><rect x="52" y="26" width="10" height="10" rx="1.3"/><rect x="0" y="39" width="10" height="10" rx="1.3"/><rect x="13" y="39" width="10" height="10" rx="1.3"/><rect x="26" y="39" width="10" height="10" rx="1.3"/><rect x="39" y="39" width="10" height="10" rx="1.3"/><rect x="52" y="39" width="10" height="10" rx="1.3"/><rect x="0" y="52" width="10" height="10" rx="1.3"/><rect x="13" y="52" width="10" height="10" rx="1.3"/><rect x="39" y="52" width="10" height="10" rx="1.3"/><rect x="52" y="52" width="10" height="10" rx="1.3"/><rect x="0" y="65" width="10" height="10" rx="1.3"/><rect x="13" y="65" width="10" height="10" rx="1.3"/><rect x="39" y="65" width="10" height="10" rx="1.3"/><rect x="52" y="65" width="10" height="10" rx="1.3"/><rect x="0" y="78" width="10" height="10" rx="1.3"/><rect x="13" y="78" width="10" height="10" rx="1.3"/><rect x="39" y="78" width="10" height="10" rx="1.3"/><rect x="52" y="78" width="10" height="10" rx="1.3"/></g>
+    <g class="letter" style="--delay:195ms" transform="translate(234)"><rect x="13" y="0" width="10" height="10" rx="1.3"/><rect x="26" y="0" width="10" height="10" rx="1.3"/><rect x="39" y="0" width="10" height="10" rx="1.3"/><rect x="0" y="13" width="10" height="10" rx="1.3"/><rect x="13" y="13" width="10" height="10" rx="1.3"/><rect x="39" y="13" width="10" height="10" rx="1.3"/><rect x="52" y="13" width="10" height="10" rx="1.3"/><rect x="0" y="26" width="10" height="10" rx="1.3"/><rect x="13" y="26" width="10" height="10" rx="1.3"/><rect x="39" y="26" width="10" height="10" rx="1.3"/><rect x="52" y="26" width="10" height="10" rx="1.3"/><rect x="0" y="39" width="10" height="10" rx="1.3"/><rect x="13" y="39" width="10" height="10" rx="1.3"/><rect x="26" y="39" width="10" height="10" rx="1.3"/><rect x="39" y="39" width="10" height="10" rx="1.3"/><rect x="52" y="39" width="10" height="10" rx="1.3"/><rect x="0" y="52" width="10" height="10" rx="1.3"/><rect x="13" y="52" width="10" height="10" rx="1.3"/><rect x="39" y="52" width="10" height="10" rx="1.3"/><rect x="52" y="52" width="10" height="10" rx="1.3"/><rect x="0" y="65" width="10" height="10" rx="1.3"/><rect x="13" y="65" width="10" height="10" rx="1.3"/><rect x="39" y="65" width="10" height="10" rx="1.3"/><rect x="52" y="65" width="10" height="10" rx="1.3"/><rect x="0" y="78" width="10" height="10" rx="1.3"/><rect x="13" y="78" width="10" height="10" rx="1.3"/><rect x="39" y="78" width="10" height="10" rx="1.3"/><rect x="52" y="78" width="10" height="10" rx="1.3"/></g>
+    <g class="letter" style="--delay:260ms" transform="translate(312)"><rect x="0" y="0" width="10" height="10" rx="1.3"/><rect x="52" y="0" width="10" height="10" rx="1.3"/><rect x="0" y="13" width="10" height="10" rx="1.3"/><rect x="13" y="13" width="10" height="10" rx="1.3"/><rect x="39" y="13" width="10" height="10" rx="1.3"/><rect x="52" y="13" width="10" height="10" rx="1.3"/><rect x="0" y="26" width="10" height="10" rx="1.3"/><rect x="13" y="26" width="10" height="10" rx="1.3"/><rect x="26" y="26" width="10" height="10" rx="1.3"/><rect x="39" y="26" width="10" height="10" rx="1.3"/><rect x="52" y="26" width="10" height="10" rx="1.3"/><rect x="0" y="39" width="10" height="10" rx="1.3"/><rect x="26" y="39" width="10" height="10" rx="1.3"/><rect x="52" y="39" width="10" height="10" rx="1.3"/><rect x="0" y="52" width="10" height="10" rx="1.3"/><rect x="52" y="52" width="10" height="10" rx="1.3"/><rect x="0" y="65" width="10" height="10" rx="1.3"/><rect x="52" y="65" width="10" height="10" rx="1.3"/><rect x="0" y="78" width="10" height="10" rx="1.3"/><rect x="52" y="78" width="10" height="10" rx="1.3"/></g>
+  </g>
+  <g font-family="Arial, sans-serif">
+    <text x="36" y="187" fill="#193540" font-size="26" font-weight="700">Muayad Hashem</text>
+    <text x="36" y="218" fill="#385660" font-size="21">Intelligent Systems &amp; Computer Engineering</text>
+  </g>
+</svg>
