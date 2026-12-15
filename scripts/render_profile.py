@@ -212,17 +212,21 @@ def timeline():
 
 def stack():
     tools = (
-        ("JAVA", "Java"), ("PY", "Python"), ("JS", "JavaScript"), ("PHP", "PHP"),
-        ("HTML", "HTML"), ("CSS", "CSS"), ("SQL", "MySQL"), ("LAB", "Packet Tracer"),
+        ("java", "Java"), ("python", "Python"), ("javascript", "JavaScript"), ("php", "PHP"),
+        ("html5", "HTML"), ("css3", "CSS"), ("mysql", "MySQL"), ("cisco", "Packet Tracer"),
     )
     body = []
-    for i, (code, label) in enumerate(tools):
+    for i, (slug, label) in enumerate(tools):
         x = 20 + i % 4 * 218
         y = 19 + i // 4 * 78
+        logo = (ROOT / "scripts" / "tool-logos" / f"{slug}.svg").read_bytes()
+        encoded = b64encode(logo).decode("ascii")
         body += [
             rect(x, y, 205, 66, "tile", 8, "edge"),
-            rect(x + 10, y + 12, 50, 42, "grid", 5, css="soft", delay=i * 130),
-            text(x + 35, y + 39, code, 15, "primary", 700, "middle"),
+            f'<rect x="{x + 10}" y="{y + 10}" width="46" height="46" rx="8" fill="#f8fbff" '
+            f'stroke="{color("edge")}"/>',
+            f'<image x="{x + 16}" y="{y + 16}" width="34" height="34" '
+            f'href="data:image/svg+xml;base64,{encoded}"/>',
             text(x + 69, y + 41, label, 17 if label == "Packet Tracer" else 19, weight=700),
         ]
     write_svg("stack", "Java, Python, JavaScript, PHP, HTML, CSS, MySQL and Packet Tracer", 900, 182, body)
