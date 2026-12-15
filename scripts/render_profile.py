@@ -68,18 +68,13 @@ STYLE = """
   @media (prefers-reduced-motion: reduce) { .pixel, .soft, .pulse { animation: none; } }
 """
 PORTRAIT_STYLE = """
-  .portrait-tiles, .portrait-window, .portrait-dot { --portrait-cycle: 15s; }
+  .portrait-tiles, .portrait-reveal, .portrait-line { --portrait-cycle: 15s; }
   .portrait-tiles { animation: assemble-portrait var(--portrait-cycle) ease-in-out var(--tile-delay) infinite both; }
-  .portrait-window, .portrait-dot { transform-box: fill-box; transform-origin: center; }
-  .portrait-window { animation: open-portrait var(--portrait-cycle) ease-in-out infinite; }
-  .portrait-outline {
+  .portrait-reveal { animation: reveal-portrait var(--portrait-cycle) ease-in-out infinite; }
+  .portrait-line {
     opacity: 0;
-    animation: open-portrait var(--portrait-cycle) ease-in-out infinite,
-      outline-portrait var(--portrait-cycle) linear infinite;
-  }
-  .portrait-dot {
-    opacity: 0;
-    animation: focus-portrait var(--portrait-cycle) ease-in-out infinite;
+    animation: move-portrait-line var(--portrait-cycle) ease-in-out infinite,
+      show-portrait-line var(--portrait-cycle) linear infinite;
   }
   @keyframes assemble-portrait {
     0% { opacity: 0; transform: translate(var(--tile-x), var(--tile-y)); }
@@ -88,20 +83,20 @@ PORTRAIT_STYLE = """
     17%, 88% { opacity: 1; transform: translate(0, 0); }
     92%, 100% { opacity: 0; transform: translate(0, 0); }
   }
-  @keyframes open-portrait {
-    0%, 32%, 86%, 100% { transform: scale(0); }
-    55%, 68% { transform: scale(1); }
+  @keyframes reveal-portrait {
+    0%, 32%, 86%, 100% { width: 0; }
+    55%, 68% { width: 232px; }
   }
-  @keyframes outline-portrait {
+  @keyframes move-portrait-line {
+    0%, 32%, 86%, 100% { transform: translateX(0); }
+    55%, 68% { transform: translateX(232px); }
+  }
+  @keyframes show-portrait-line {
     0%, 32%, 55%, 68%, 86%, 100% { opacity: 0; }
-    35%, 51%, 72%, 82% { opacity: .85; }
-  }
-  @keyframes focus-portrait {
-    0%, 26%, 38%, 82%, 91%, 100% { opacity: 0; transform: scale(.55); }
-    30%, 33%, 86%, 88% { opacity: 1; transform: scale(1); }
+    35%, 51%, 72%, 82% { opacity: 1; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .portrait-tiles, .portrait-window, .portrait-dot { animation: none; }
+    .portrait-tiles, .portrait-reveal, .portrait-line { animation: none; }
   }
 """
 
@@ -150,7 +145,7 @@ def hero():
         f"<style>{PORTRAIT_STYLE}</style>",
         '<defs>'
         '<clipPath id="portrait-frame"><rect x="26" y="26" width="232" height="232" rx="4"/></clipPath>'
-        '<clipPath id="portrait-aperture"><rect class="portrait-window" x="26" y="26" width="232" height="232"/></clipPath>'
+        '<clipPath id="portrait-wipe"><rect class="portrait-reveal" x="26" y="26" width="232" height="232"/></clipPath>'
         '</defs>',
         rect(19, 19, 246, 246, "tile", 10, "edge"),
         '<g clip-path="url(#portrait-frame)">',
@@ -177,14 +172,10 @@ def hero():
         body.extend(f'<path d="{"".join(group)}" fill="{color(tone)}"/>' for tone, group in palette.items())
         body.append("</g>")
     body.extend((
-        f'<image x="26" y="26" width="232" height="232" clip-path="url(#portrait-aperture)" '
+        f'<image x="26" y="26" width="232" height="232" clip-path="url(#portrait-wipe)" '
         f'preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,{jpeg}"/>',
-        f'<rect class="portrait-window portrait-outline" x="26" y="26" width="232" height="232" '
-        f'fill="none" stroke="{color("signal")}" stroke-width="1.5" vector-effect="non-scaling-stroke"/>',
-        '<g class="portrait-dot">',
-        f'<circle cx="142" cy="142" r="7" fill="none" stroke="{color("signal")}" stroke-opacity=".56"/>',
-        f'<circle cx="142" cy="142" r="3" fill="{color("signal")}"/>',
-        '</g></g>',
+        rect(25, 26, 2, 232, "signal", 0, css="portrait-line"),
+        "</g>",
     ))
     body.append(text(301, 49, "@adham2005-h", 21, "muted"))
     for letter_index, letter in enumerate("ADHAM"):
