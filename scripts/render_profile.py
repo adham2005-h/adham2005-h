@@ -1,6 +1,7 @@
 """Render the profile's SVG panels from public GitHub data."""
 
 import argparse
+from base64 import b64encode
 from collections import Counter, defaultdict
 from datetime import date, timedelta
 from html import escape
@@ -56,15 +57,36 @@ STYLE = """
   .pixel { transform-box: fill-box; transform-origin: center; animation: assemble 8s var(--d, 0ms) infinite both; }
   .soft { animation: shimmer 8s var(--d, 0ms) infinite both; }
   .pulse { animation: pulse 4s var(--d, 0ms) infinite both; }
-  .beam { animation: sweep 7s ease-in-out infinite; }
   @keyframes assemble {
     0%, 100% { opacity: .66; transform: scale(.68); }
     14%, 86% { opacity: 1; transform: scale(1); }
   }
   @keyframes shimmer { 0%, 100% { opacity: .66; } 15%, 87% { opacity: 1; } }
   @keyframes pulse { 0%, 100% { opacity: .35; } 36%, 64% { opacity: 1; } }
-  @keyframes sweep { 0%, 20% { transform: translateX(0); opacity: 0; } 35% { opacity: .85; } 64%, 100% { transform: translateX(225px); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .pixel, .soft, .pulse, .beam { animation: none; } .beam { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .pixel, .soft, .pulse { animation: none; } }
+"""
+PORTRAIT_STYLE = """
+  .portrait-reveal { animation: reveal-portrait 8s linear infinite; }
+  .portrait-cursor {
+    opacity: 0;
+    animation: scan-portrait 8s linear infinite, show-cursor 8s linear infinite;
+  }
+  @keyframes reveal-portrait {
+    0%, 12%, 92%, 100% { width: 0; }
+    42%, 65% { width: 232px; }
+  }
+  @keyframes scan-portrait {
+    0%, 12% { transform: translateX(0); }
+    42%, 65% { transform: translateX(232px); }
+    92%, 100% { transform: translateX(0); }
+  }
+  @keyframes show-cursor {
+    0%, 12%, 42%, 65%, 92%, 100% { opacity: 0; }
+    14%, 40%, 67%, 90% { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .portrait-reveal, .portrait-cursor { animation: none; }
+  }
 """
 
 
@@ -107,19 +129,31 @@ def icon(name, x, y):
 
 def hero():
     luma = json.loads((ROOT / "scripts" / "profile-portrait.json").read_text(encoding="utf-8"))
-    body = [rect(19, 19, 246, 246, "tile", 10, "edge")]
+    jpeg = b64encode((ROOT / "scripts" / "profile-portrait.jpg").read_bytes()).decode("ascii")
+    body = [
+        f"<style>{PORTRAIT_STYLE}</style>",
+        '<defs>'
+        '<clipPath id="portrait-frame"><rect x="26" y="26" width="232" height="232" rx="4"/></clipPath>'
+        '<clipPath id="portrait-wipe"><rect class="portrait-reveal" x="26" y="26" width="232" height="232"/></clipPath>'
+        '</defs>',
+        rect(19, 19, 246, 246, "tile", 10, "edge"),
+        '<g clip-path="url(#portrait-frame)">',
+    ]
     tones = ("bg", "grid", "level1", "level2", "level3", "level4")
     pixels = defaultdict(list)
     for y, row in enumerate(luma):
         for x, shade in enumerate(row):
             tone = tones[min(shade * len(tones) // 256, len(tones) - 1)]
-            delay = 110 * (x // 3 + y // 8)
-            pixels[tone, delay].append(f"M{26 + 8 * x} {26 + 8 * y}h7v7h-7z")
-    for (tone, delay), group in pixels.items():
-        body.append(f'<path d="{"".join(group)}" fill="{color(tone)}" class="soft" style="--d:{delay}ms"/>')
-    body.append('<g class="beam">')
-    body.append(rect(29, 26, 3, 231, "primary", 1))
-    body.append("</g>")
+            pixels[tone].append(f"M{26 + 8 * x} {26 + 8 * y}h7v7h-7z")
+    for tone, group in pixels.items():
+        body.append(f'<path d="{"".join(group)}" fill="{color(tone)}"/>')
+    body.extend((
+        f'<image x="26" y="26" width="232" height="232" clip-path="url(#portrait-wipe)" '
+        f'preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,{jpeg}"/>',
+        '<g class="portrait-cursor">',
+        rect(25, 26, 2, 232, "signal", 0),
+        "</g></g>",
+    ))
     body.append(text(301, 49, "@adham2005-h", 21, "muted"))
     for letter_index, letter in enumerate("ADHAM"):
         for y, row in enumerate(GLYPHS[letter]):
