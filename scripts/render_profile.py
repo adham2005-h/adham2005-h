@@ -66,26 +66,35 @@ STYLE = """
   @media (prefers-reduced-motion: reduce) { .pixel, .soft, .pulse { animation: none; } }
 """
 PORTRAIT_STYLE = """
-  .portrait-reveal { animation: reveal-portrait 8s linear infinite; }
+  .portrait-tiles, .portrait-reveal, .portrait-cursor { --portrait-cycle: 14s; }
+  .portrait-tiles { animation: assemble-portrait var(--portrait-cycle) ease-out var(--tile-delay) infinite both; }
+  .portrait-reveal { animation: reveal-portrait var(--portrait-cycle) linear infinite; }
   .portrait-cursor {
     opacity: 0;
-    animation: scan-portrait 8s linear infinite, show-cursor 8s linear infinite;
+    animation: scan-portrait var(--portrait-cycle) linear infinite,
+      show-cursor var(--portrait-cycle) linear infinite;
+  }
+  @keyframes assemble-portrait {
+    0% { opacity: 0; transform: translateY(var(--tile-drop)); }
+    16% { opacity: 1; transform: translateY(1.5px); }
+    20%, 89% { opacity: 1; transform: translateY(0); }
+    93%, 100% { opacity: 0; transform: translateY(0); }
   }
   @keyframes reveal-portrait {
-    0%, 12%, 92%, 100% { width: 0; }
-    42%, 65% { width: 232px; }
+    0%, 29%, 85%, 100% { width: 0; }
+    52%, 67% { width: 232px; }
   }
   @keyframes scan-portrait {
-    0%, 12% { transform: translateX(0); }
-    42%, 65% { transform: translateX(232px); }
-    92%, 100% { transform: translateX(0); }
+    0%, 29% { transform: translateX(0); }
+    52%, 67% { transform: translateX(232px); }
+    85%, 100% { transform: translateX(0); }
   }
   @keyframes show-cursor {
-    0%, 12%, 42%, 65%, 92%, 100% { opacity: 0; }
-    14%, 40%, 67%, 90% { opacity: 1; }
+    0%, 29%, 52%, 67%, 85%, 100% { opacity: 0; }
+    31%, 50%, 69%, 83% { opacity: 1; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .portrait-reveal, .portrait-cursor { animation: none; }
+    .portrait-tiles, .portrait-reveal, .portrait-cursor { animation: none; }
   }
 """
 
@@ -144,9 +153,15 @@ def hero():
     for y, row in enumerate(luma):
         for x, shade in enumerate(row):
             tone = tones[min(shade * len(tones) // 256, len(tones) - 1)]
-            pixels[tone].append(f"M{26 + 8 * x} {26 + 8 * y}h7v7h-7z")
-    for tone, group in pixels.items():
-        body.append(f'<path d="{"".join(group)}" fill="{color(tone)}"/>')
+            band, lane = y // 4, x // 3
+            pixels[tone, band, lane].append(f"M{26 + 8 * x} {26 + 8 * y}h7v7h-7z")
+    for (tone, band, lane), group in pixels.items():
+        delay = 105 * band + 21 * ((7 * lane + 5 * band) % 6)
+        drop = 25 + (11 * lane + 7 * band) % 33
+        body.append(
+            f'<path d="{"".join(group)}" fill="{color(tone)}" class="portrait-tiles" '
+            f'style="--tile-delay:{delay}ms;--tile-drop:-{drop}px"/>'
+        )
     body.extend((
         f'<image x="26" y="26" width="232" height="232" clip-path="url(#portrait-wipe)" '
         f'preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,{jpeg}"/>',
