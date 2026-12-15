@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="182" viewBox="0 0 900 182" role="img" aria-labelledby="label">
+<title id="label">Java, Python, JavaScript, PHP, HTML, CSS, MySQL and Packet Tracer</title><style>
+  :root {
+    color-scheme: light dark;
+    --bg: #101821; --tile: #172731; --edge: #31444e; --grid: #273b44;
+    --text: #eff8f4; --muted: #b2c6c8; --primary: #6df4c7; --signal: #fac489;
+    --level1: #216552; --level2: #298c71; --level3: #48bc96; --level4: #82ffcc;
+    --c2: #bcbaff; --c3: #ffd39e; --c4: #7bcbfb; --c5: #f6a7c1; --c6: #b4d48e;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f0f7f4; --tile: #ffffff; --edge: #a7c4bc; --grid: #d2e5de;
+      --text: #18362e; --muted: #3e625b; --primary: #00694f; --signal: #9a4c14;
+      --level1: #91cab6; --level2: #54a889; --level3: #24866a; --level4: #005939;
+      --c2: #5d51ac; --c3: #9d561b; --c4: #29688d; --c5: #9b4160; --c6: #587430;
+    }
+  }
+  text { font-family: Consolas, 'Liberation Mono', monospace; }
+  .pixel { transform-box: fill-box; transform-origin: center; animation: assemble 8s var(--d, 0ms) infinite both; }
+  .soft { animation: shimmer 8s var(--d, 0ms) infinite both; }
+  .pulse { animation: pulse 4s var(--d, 0ms) infinite both; }
+  .beam { animation: sweep 7s ease-in-out infinite; }
+  @keyframes assemble {
+    0%, 100% { opacity: .66; transform: scale(.68); }
+    14%, 86% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes shimmer { 0%, 100% { opacity: .66; } 15%, 87% { opacity: 1; } }
+  @keyframes pulse { 0%, 100% { opacity: .35; } 36%, 64% { opacity: 1; } }
+  @keyframes sweep { 0%, 20% { transform: translateX(0); opacity: 0; } 35% { opacity: .85; } 64%, 100% { transform: translateX(225px); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .pixel, .soft, .pulse, .beam { animation: none; } .beam { opacity: 0; } }
+</style>
+<rect x="0.5" y="0.5" width="899" height="181" rx="14" fill="var(--bg)" stroke="var(--edge)"/>
+<rect x="20" y="19" width="205" height="66" rx="8" fill="var(--tile)" stroke="var(--edge)"/>
+<rect x="30" y="31" width="50" height="42" rx="5" fill="var(--grid)" class="soft" style="--d:0ms"/>
+<text x="55" y="58" font-size="15" fill="var(--primary)" font-weight="700" text-anchor="middle">JAVA</text>
+<text x="89" y="60" font-size="19" fill="var(--text)" font-weight="700" text-anchor="start">Java</text>
+<rect x="238" y="19" width="205" height="66" rx="8" fill="var(--tile)" stroke="var(--edge)"/>
+<rect x="248" y="31" width="50" height="42" rx="5" fill="var(--grid)" class="soft" style="--d:130ms"/>
+<text x="273" y="58" font-size="15" fill="var(--primary)" font-weight="700" text-anchor="middle">PY</text>
+<text x="307" y="60" font-size="19" fill="var(--text)" font-weight="700" text-anchor="start">Python</text>
+<rect x="456" y="19" width="205" height="66" rx="8" fill="var(--tile)" stroke="var(--edge)"/>
+<rect x="466" y="31" width="50" height="42" rx="5" fill="var(--grid)" class="soft" style="--d:260ms"/>
+<text x="491" y="58" font-size="15" fill="var(--primary)" font-weight="700" text-anchor="middle">JS</text>
+<text x="525" y="60" font-size="19" fill="var(--text)" font-weight="700" text-anchor="start">JavaScript</text>
+<rect x="674" y="19" width="205" height="66" rx="8" fill="var(--tile)" stroke="var(--edge)"/>
+<rect x="684" y="31" width="50" height="42" rx="5" fill="var(--grid)" class="soft" style="--d:390ms"/>
+<text x="709" y="58" font-size="15" fill="var(--primary)" font-weight="700" text-anchor="middle">PHP</text>
+<text x="743" y="60" font-size="19" fill="var(--text)" font-weight="700" text-anchor="start">PHP</text>
+<rect x="20" y="97" width="205" height="66" rx="8" fill="var(--tile)" stroke="var(--edge)"/>
+<rect x="30" y="109" width="50" height="42" rx="5" fill="var(--grid)" class="soft" style="--d:520ms"/>
+<text x="55" y="136" font-size="15" fill="var(--primary)" font-weight="700" text-anchor="middle">HTML</text>
+<text x="89" y="138" font-size="19" fill="var(--text)" font-weight="700" text-anchor="start">HTML</text>
+<rect x="238" y="97" width="205" height="66" rx="8" fill="var(--tile)" stroke="var(--edge)"/>
+<rect x="248" y="109" width="50" height="42" rx="5" fill="var(--grid)" class="soft" style="--d:650ms"/>
+<text x="273" y="136" font-size="15" fill="var(--primary)" font-weight="700" text-anchor="middle">CSS</text>
+<text x="307" y="138" font-size="19" fill="var(--text)" font-weight="700" text-anchor="start">CSS</text>
+<rect x="456" y="97" width="205" height="66" rx="8" fill="var(--tile)" stroke="var(--edge)"/>
+<rect x="466" y="109" width="50" height="42" rx="5" fill="var(--grid)" class="soft" style="--d:780ms"/>
+<text x="491" y="136" font-size="15" fill="var(--primary)" font-weight="700" text-anchor="middle">SQL</text>
+<text x="525" y="138" font-size="19" fill="var(--text)" font-weight="700" text-anchor="start">MySQL</text>
+<rect x="674" y="97" width="205" height="66" rx="8" fill="var(--tile)" stroke="var(--edge)"/>
+<rect x="684" y="109" width="50" height="42" rx="5" fill="var(--grid)" class="soft" style="--d:910ms"/>
+<text x="709" y="136" font-size="15" fill="var(--primary)" font-weight="700" text-anchor="middle">LAB</text>
+<text x="743" y="138" font-size="17" fill="var(--text)" font-weight="700" text-anchor="start">Packet Tracer</text>
+</svg>

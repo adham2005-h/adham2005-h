@@ -1,29 +1,33 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/profile-blueprint-dark.svg">
-  <img src="assets/profile-blueprint-light.svg" width="900" alt="Adham Muayad Hashem — Intelligent Systems and Computer Engineering">
-</picture>
+![Adham Muayad Hashem — Intelligent Systems and Computer Engineering](assets/dashboard/hero.svg)
 
 [**Portfolio ↗**](https://adham2005-h.github.io/portfolio/) · [All repositories](https://github.com/adham2005-h?tab=repositories) · [GitHub activity](https://github.com/adham2005-h#contributions)
 
-I’m Adham, an **Intelligent Systems & Computer Engineering student at Al-Aqsa University** based in Ras Al Khaimah, UAE. I work with Java and Python, and build projects in web development, relational databases and networking. I also work as an AutoCAD draftsperson, preparing 2D drawings for workshop fabrication.
+I’m Adham, an **Intelligent Systems & Computer Engineering student at Al-Aqsa University** based in Ras Al Khaimah, UAE. I work with Java and Python and build projects in web development, relational databases and networking. I also prepare AutoCAD 2D drawings for workshop fabrication.
 
-## Selected projects
+## About
 
-| Project | What I built |
-| :--- | :--- |
-| [**Nawa · نواة**](https://github.com/adham2005-h/nawa-platform) | Arabic RTL frontend prototype for a developer workspace, with project previews and a simulated deployment flow. **HTML · CSS · JavaScript** |
-| [**Library Management**](https://github.com/adham2005-h/Library-Management-Java) | Console app for managing books and student records, with object serialization for local storage. **Java · OOP** |
-| [**Bank System**](https://github.com/adham2005-h/Bank-System-Python) | Console simulation for accounts, transfers and transaction history. **Python · OOP** |
-| [**Campus Network**](https://github.com/adham2005-h/Campus-Network-Packet-Tracer) | Five-building lab with IPv4 subnetting, static routing, DHCP, DNS and wireless access. **Cisco Packet Tracer** |
-| [**Library Database**](https://github.com/adham2005-h/Library-Database-SQL) | Relational schema for books, members and loans, with constraints and example queries. **SQL · MySQL** |
-| [**Bakery Store**](https://github.com/adham2005-h/bakery-store) | Database-backed product catalog with a session-based shopping cart. **PHP · PDO · MySQL** |
+![Project and study timeline: Nawa, library data and campus network labs, Java and Python, AutoCAD, and engineering studies](assets/dashboard/timeline.svg)
 
 ## Toolbox
 
-- **Programming** · Java, Python, object-oriented design and data structures
-- **Web & data** · HTML, CSS, JavaScript, PHP and MySQL
-- **Networks & drafting** · Cisco Packet Tracer and AutoCAD 2D
+![Java, Python, JavaScript, PHP, HTML, CSS, MySQL and Cisco Packet Tracer](assets/dashboard/stack.svg)
+
+## GitHub activity
+
+![GitHub activity and primary languages of my public repositories](assets/dashboard/activity.svg)
+
+[![My GitHub contribution calendar for the last 12 months](assets/dashboard/contributions.svg)](https://github.com/adham2005-h#contributions)
+
+## Selected projects
+
+| | |
+| --- | --- |
+| [![Nawa — Arabic RTL developer workspace prototype](assets/dashboard/project-nawa.svg)](https://github.com/adham2005-h/nawa-platform) | [![Library Management — Java console application with local storage](assets/dashboard/project-java-library.svg)](https://github.com/adham2005-h/Library-Management-Java) |
+| [![Bank System — account and transfer simulation in Python](assets/dashboard/project-python-bank.svg)](https://github.com/adham2005-h/Bank-System-Python) | [![Campus Network — five-building Packet Tracer lab](assets/dashboard/project-campus.svg)](https://github.com/adham2005-h/Campus-Network-Packet-Tracer) |
+| [![Library Database — a relational library schema and SQL queries](assets/dashboard/project-sql-library.svg)](https://github.com/adham2005-h/Library-Database-SQL) | [![Bakery Store — PHP and MySQL product catalog with a session cart](assets/dashboard/project-bakery.svg)](https://github.com/adham2005-h/bakery-store) |
 
 ## Live demos
 
 [Portfolio](https://adham2005-h.github.io/portfolio/) · [Restaurant website](https://adham2005-h.github.io/restaurant-website/) · [To-do list](https://adham2005-h.github.io/todo-list/) · [Calculator](https://adham2005-h.github.io/javascript-calculator/)
+
+![Terminal footer](assets/dashboard/terminal.svg)
