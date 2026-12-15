@@ -7,7 +7,9 @@ from datetime import date, timedelta
 from html import escape
 from html.parser import HTMLParser
 import json
+from math import cos, sin, tau
 from pathlib import Path
+from random import Random
 import re
 from urllib.request import Request, urlopen
 
@@ -66,35 +68,40 @@ STYLE = """
   @media (prefers-reduced-motion: reduce) { .pixel, .soft, .pulse { animation: none; } }
 """
 PORTRAIT_STYLE = """
-  .portrait-tiles, .portrait-reveal, .portrait-cursor { --portrait-cycle: 14s; }
-  .portrait-tiles { animation: assemble-portrait var(--portrait-cycle) ease-out var(--tile-delay) infinite both; }
-  .portrait-reveal { animation: reveal-portrait var(--portrait-cycle) linear infinite; }
-  .portrait-cursor {
+  .portrait-tiles, .portrait-window, .portrait-dot { --portrait-cycle: 15s; }
+  .portrait-tiles { animation: assemble-portrait var(--portrait-cycle) ease-in-out var(--tile-delay) infinite both; }
+  .portrait-window, .portrait-dot { transform-box: fill-box; transform-origin: center; }
+  .portrait-window { animation: open-portrait var(--portrait-cycle) ease-in-out infinite; }
+  .portrait-outline {
     opacity: 0;
-    animation: scan-portrait var(--portrait-cycle) linear infinite,
-      show-cursor var(--portrait-cycle) linear infinite;
+    animation: open-portrait var(--portrait-cycle) ease-in-out infinite,
+      outline-portrait var(--portrait-cycle) linear infinite;
+  }
+  .portrait-dot {
+    opacity: 0;
+    animation: focus-portrait var(--portrait-cycle) ease-in-out infinite;
   }
   @keyframes assemble-portrait {
-    0% { opacity: 0; transform: translateY(var(--tile-drop)); }
-    16% { opacity: 1; transform: translateY(1.5px); }
-    20%, 89% { opacity: 1; transform: translateY(0); }
-    93%, 100% { opacity: 0; transform: translateY(0); }
+    0% { opacity: 0; transform: translate(var(--tile-x), var(--tile-y)); }
+    7% { opacity: .64; transform: translate(var(--tile-mid-x), var(--tile-mid-y)); }
+    14% { opacity: 1; transform: translate(calc(var(--tile-x) * -.035), calc(var(--tile-y) * -.035)); }
+    17%, 88% { opacity: 1; transform: translate(0, 0); }
+    92%, 100% { opacity: 0; transform: translate(0, 0); }
   }
-  @keyframes reveal-portrait {
-    0%, 29%, 85%, 100% { width: 0; }
-    52%, 67% { width: 232px; }
+  @keyframes open-portrait {
+    0%, 32%, 86%, 100% { transform: scale(0); }
+    55%, 68% { transform: scale(1); }
   }
-  @keyframes scan-portrait {
-    0%, 29% { transform: translateX(0); }
-    52%, 67% { transform: translateX(232px); }
-    85%, 100% { transform: translateX(0); }
+  @keyframes outline-portrait {
+    0%, 32%, 55%, 68%, 86%, 100% { opacity: 0; }
+    35%, 51%, 72%, 82% { opacity: .85; }
   }
-  @keyframes show-cursor {
-    0%, 29%, 52%, 67%, 85%, 100% { opacity: 0; }
-    31%, 50%, 69%, 83% { opacity: 1; }
+  @keyframes focus-portrait {
+    0%, 26%, 38%, 82%, 91%, 100% { opacity: 0; transform: scale(.55); }
+    30%, 33%, 86%, 88% { opacity: 1; transform: scale(1); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .portrait-tiles, .portrait-reveal, .portrait-cursor { animation: none; }
+    .portrait-tiles, .portrait-window, .portrait-dot { animation: none; }
   }
 """
 
@@ -143,31 +150,41 @@ def hero():
         f"<style>{PORTRAIT_STYLE}</style>",
         '<defs>'
         '<clipPath id="portrait-frame"><rect x="26" y="26" width="232" height="232" rx="4"/></clipPath>'
-        '<clipPath id="portrait-wipe"><rect class="portrait-reveal" x="26" y="26" width="232" height="232"/></clipPath>'
+        '<clipPath id="portrait-aperture"><rect class="portrait-window" x="26" y="26" width="232" height="232"/></clipPath>'
         '</defs>',
         rect(19, 19, 246, 246, "tile", 10, "edge"),
         '<g clip-path="url(#portrait-frame)">',
     ]
     tones = ("bg", "grid", "level1", "level2", "level3", "level4")
-    pixels = defaultdict(list)
+    rng = Random(1729)
+    trajectories = [defaultdict(list) for _ in range(36)]
     for y, row in enumerate(luma):
         for x, shade in enumerate(row):
             tone = tones[min(shade * len(tones) // 256, len(tones) - 1)]
-            band, lane = y // 4, x // 3
-            pixels[tone, band, lane].append(f"M{26 + 8 * x} {26 + 8 * y}h7v7h-7z")
-    for (tone, band, lane), group in pixels.items():
-        delay = 105 * band + 21 * ((7 * lane + 5 * band) % 6)
-        drop = 25 + (11 * lane + 7 * band) % 33
+            trajectories[rng.randrange(len(trajectories))][tone].append(f"M{26 + 8 * x} {26 + 8 * y}h7v7h-7z")
+    for index, palette in enumerate(trajectories):
+        angle = tau * (index + rng.uniform(-.4, .4)) / len(trajectories)
+        distance = rng.randint(33, 79)
+        x, y = round(cos(angle) * distance), round(sin(angle) * distance)
+        drift = rng.randint(-19, 19)
+        mid_x = round(.37 * x - sin(angle) * drift)
+        mid_y = round(.37 * y + cos(angle) * drift)
+        delay = 25 * rng.randrange(45)
         body.append(
-            f'<path d="{"".join(group)}" fill="{color(tone)}" class="portrait-tiles" '
-            f'style="--tile-delay:{delay}ms;--tile-drop:-{drop}px"/>'
+            f'<g class="portrait-tiles" style="--tile-delay:{delay}ms;--tile-x:{x}px;--tile-y:{y}px;'
+            f'--tile-mid-x:{mid_x}px;--tile-mid-y:{mid_y}px">'
         )
+        body.extend(f'<path d="{"".join(group)}" fill="{color(tone)}"/>' for tone, group in palette.items())
+        body.append("</g>")
     body.extend((
-        f'<image x="26" y="26" width="232" height="232" clip-path="url(#portrait-wipe)" '
+        f'<image x="26" y="26" width="232" height="232" clip-path="url(#portrait-aperture)" '
         f'preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,{jpeg}"/>',
-        '<g class="portrait-cursor">',
-        rect(25, 26, 2, 232, "signal", 0),
-        "</g></g>",
+        f'<rect class="portrait-window portrait-outline" x="26" y="26" width="232" height="232" '
+        f'fill="none" stroke="{color("signal")}" stroke-width="1.5" vector-effect="non-scaling-stroke"/>',
+        '<g class="portrait-dot">',
+        f'<circle cx="142" cy="142" r="7" fill="none" stroke="{color("signal")}" stroke-opacity=".56"/>',
+        f'<circle cx="142" cy="142" r="3" fill="{color("signal")}"/>',
+        '</g></g>',
     ))
     body.append(text(301, 49, "@adham2005-h", 21, "muted"))
     for letter_index, letter in enumerate("ADHAM"):
